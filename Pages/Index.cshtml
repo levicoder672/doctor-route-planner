@@ -1,0 +1,26 @@
+@page
+@model DoctorRoutePlanner.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Doctor Route Planner</h1>
+    <p>Upload a JSON file with appointment data to generate an optimized schedule.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        @* This form will now be correctly processed by ASP.NET Core *@
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="JsonFile" class="form-label">Select JSON File</label>
+                <input type="file" class="form-control" asp-for="JsonFile" accept=".json">
+                <span asp-validation-for="JsonFile" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Schedule</button>
+        </form>
+    </div>
+</div>

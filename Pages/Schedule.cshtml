@@ -1,0 +1,43 @@
+@page
+@model DoctorRoutePlanner.Pages.ScheduleModel
+@{
+    ViewData["Title"] = "Optimized Schedule";
+}
+
+<h1>Optimized Schedule</h1>
+
+@if (Model.Schedule != null && Model.Schedule.ScheduledRoute.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Stop</th>
+                <th>Location</th>
+                <th>Arrival Time</th>
+                <th>Wait Time (Minutes)</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Schedule.ScheduledRoute.Count; i++)
+            {
+                var point = Model.Schedule.ScheduledRoute[i];
+                <tr>
+                    <td>@(i == 0 ? "Start" : (i == Model.Schedule.ScheduledRoute.Count - 1 ? "End" : i.ToString()))</td>
+                    <td>@point.Name</td>
+                    <td>@(point.ArrivalTime == TimeSpan.Zero && i > 0 ? "--" : point.ArrivalTime.ToString(@"hh\:mm"))</td>
+                    <td>@(point.WaitTimeMinutes > 0 ? point.WaitTimeMinutes : "--")</td>
+                    <td>@(point.StartTime == TimeSpan.Zero ? "--" : point.StartTime.ToString(@"hh\:mm"))</td>
+                    <td>@(point.EndTime == TimeSpan.Zero ? "--" : point.EndTime.ToString(@"hh\:mm"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="alert alert-warning">No schedule could be generated. This may be because the appointments are impossible to schedule within their time windows.</p>
+}
+
+<a asp-page="/Index" class="btn btn-secondary mt-3">Plan Another Route</a>
